@@ -39,14 +39,10 @@ function computeCheckout(items, code) {
   var subtotal = subtotalOf(items);
   var discount = discountAmount(subtotal, code);
 
-  var total;
-  if (isMobileSafari()) {
-    // Mobile Safari path: BUG — total ignores the discount entirely.
-    total = subtotal;
-  } else {
-    // Desktop path: correct.
-    total = subtotal - discount;
-  }
+  // Apply the discount to the total on all platforms. The previous mobile
+  // Safari branch left the discount out of the total (issue #1); there is no
+  // reason for the total calculation to differ by platform, so use one path.
+  var total = subtotal - discount;
 
   return {
     subtotal: round2(subtotal),
